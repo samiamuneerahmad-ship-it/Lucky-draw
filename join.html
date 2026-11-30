@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Join the Lucky Draw</title>
+<style>
+:root{--bg:#fff7ed;--card:#fff;--ink:#1f1a17;--mut:#6b625b;--acc:#e8590c;--onacc:#fff;--bd:#eadfd5}
+@media(prefers-color-scheme:dark){:root{--bg:#17120f;--card:#221b17;--ink:#f5ede6;--mut:#a89c92;--acc:#ff8a3d;--onacc:#1a0f08;--bd:#3a2f28;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+.c{max-width:420px;margin:8vh auto 0;padding:24px;background:var(--card);border:1px solid var(--bd);border-radius:16px;text-align:center}
+.c{width:calc(100% - 32px)}
+input{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--ink)}
+button{font:inherit;width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:var(--acc);color:var(--onacc);font-weight:700;cursor:pointer}
+.m{color:var(--mut);min-height:1.4em}.w{display:none;margin-top:14px;padding:14px;border-radius:12px;background:var(--acc);color:var(--onacc)}
+.w b{display:block;font-size:1.8rem;word-break:break-word}
+</style></head><body><div class="c">
+<div style="font-size:2.4rem">🎡</div><h1>Join the Lucky Draw</h1>
+<p class="m">Enter your name to get on the wheel.</p>
+<input id="n" maxlength="40" placeholder="Your name" autocomplete="name">
+<button id="b">Join the draw</button><p class="m" id="m"></p>
+<div class="w" id="w"><span id="wt"></span><b id="wn"></b></div></div>
+<script>
+const $=i=>document.getElementById(i);
+let token=localStorage.getItem('ld_t');if(!token){token=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ld_t',token)}
+let myId=localStorage.getItem('ld_id'),last=null;
+const saved=localStorage.getItem('ld_n');if(saved)$('n').value=saved;
+$('b').onclick=async()=>{
+  const name=$('n').value.trim();if(!name){$('m').textContent='Please type your name.';return}
+  $('b').disabled=true;
+  try{
+    const r=await fetch('/api/join',{method:'POST',body:JSON.stringify({name,token})});const j=await r.json();
+    if(!r.ok)throw new Error(j.error||'Error');
+    myId=j.id;localStorage.setItem('ld_id',myId);localStorage.setItem('ld_n',name);
+    $('m').textContent='You’re in, '+name+'! Keep this page open and watch the big screen.';$('b').textContent='Update my name';show();
+  }catch(e){$('m').textContent=e.message||'Could not join. Try again.'}
+  $('b').disabled=false;
+};
+function show(){
+  const w=$('w');if(!last){w.style.display='none';return}
+  w.style.display='block';$('wt').textContent=last.id===myId?'🎉 You won!':'Winner';$('wn').textContent=last.name;
+}
+const es=new EventSource('/events');es.onmessage=e=>{last=JSON.parse(e.data).last;show()};
+</script></body></html>
