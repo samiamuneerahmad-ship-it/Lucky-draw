@@ -23,20 +23,26 @@ textarea{font:inherit;width:100%;min-height:60px;padding:10px;border-radius:12px
 .chip{background:#0d1426;border:1px solid #35415c;border-radius:999px;padding:2px 10px;font-size:.85rem}.chip i{cursor:pointer;color:var(--mut);font-style:normal;margin-left:6px}
 .qr{background:#fff;padding:10px;border-radius:12px;display:inline-block}.mut{color:var(--mut);font-size:.85rem}
 .win button{display:none;background:#fff;color:#2b1a8f}
-#stage{display:none;position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at top,#1a2550,var(--bg) 60%);padding:12px 24px;flex-direction:column}
-body.big{overflow:hidden}body.big #stage{display:flex}
-.sh{display:flex;align-items:center;gap:14px;flex:none}.sh .lg{width:60px;height:60px}.sh h1{font-size:1.6rem}
-.sm{flex:1;display:flex;gap:28px;align-items:center;justify-content:center;min-height:0}
-#stage .wb{width:max(260px,min(calc(100vh - 130px),calc(100vw - 470px)));max-width:none;margin:0;flex:none}
+#stage{display:none;position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at top,#1a2550,var(--bg) 60%)}
+body.big{overflow:hidden}body.big #stage{display:block}
+.sh{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px 24px;z-index:6}.sh .lg{width:60px;height:60px}.sh h1{font-size:1.6rem}
+#sc{position:absolute;left:0;right:0;top:88px;bottom:10px;display:flex;align-items:center;justify-content:center}
+#stage .wb{width:max(240px,min(calc(100vh - 110px),calc(100vw - 40px)));max-width:none;margin:0}
 #stage .hub{width:112px;height:112px;margin:-56px 0 0 -56px}
 #stage .ptr{border-left-width:24px;border-right-width:24px;border-top-width:52px;top:-12px}
-.sr{width:390px;flex:none;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow:auto;text-align:center}
-#stage .card{margin:0}#stage .tk{font-size:clamp(1.4rem,2.6vw,2.4rem);min-height:2.4em;word-break:break-word;margin:0}
-#stage #spin{font-size:1.7rem!important;padding:16px 56px!important}#stage .qr img,#stage .qr canvas{width:150px!important;height:150px!important}
-#stage #wl{max-height:26vh;overflow:auto;text-align:left}
+#sbl{position:absolute;left:24px;bottom:20px;width:260px;text-align:center;z-index:3}
+#sbr{position:absolute;right:24px;bottom:20px;z-index:3}
+#stage .card{margin:0}#stage .tk{font-size:clamp(1.2rem,2vw,1.9rem);min-height:2.3em;word-break:break-word;margin:0 0 6px}
+#stage #spin{font-size:1.7rem!important;padding:16px 56px!important}
+#stage #qrCard{padding:8px 10px;border-radius:14px;width:132px}#stage #qrCard h2{font-size:.7rem;margin:0 0 6px}#stage .qr{padding:5px;border-radius:8px}
+#stage .qr img,#stage .qr canvas{width:104px!important;height:104px!important}#stage #url{font-size:.58rem;margin:4px 0 0;line-height:1.2;word-break:break-all}
+#pp{position:absolute;top:84px;right:16px;bottom:200px;width:min(340px,86vw);background:rgba(21,29,50,.97);border:1px solid var(--bd);border-radius:18px;padding:14px;overflow:auto;z-index:5;transform:translateX(calc(100% + 32px));transition:transform .25s;box-shadow:0 12px 40px #0006}
+#stage.pl #pp{transform:none}#pp h2{margin:0 0 8px}#pp ol{margin:0;padding-left:22px}#pchips{max-height:none;overflow:visible;margin-bottom:14px}
 body.big .win[style*="block"]{position:fixed;inset:0;z-index:30;margin:0;border-radius:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(1.6rem,4vw,3.4rem)}
 body.big .win b{font-size:clamp(3rem,11vw,9rem);margin:.15em 0;line-height:1.05}body.big .win button{display:inline-block;font-size:1.2rem;padding:12px 36px}
-@media(max-width:900px){#stage .sm{flex-direction:column;overflow:auto;gap:14px}#stage .wb{width:min(92vw,calc(100vh - 330px))}.sr{width:100%}}
+@media(max-width:900px){#sc{bottom:200px}#stage .wb{width:min(94vw,calc(100vh - 340px))}#sbl{left:12px;bottom:84px;width:calc(100% - 24px)}#sbr{right:12px;bottom:8px}.sh .mut{display:none}}
+@media(max-width:700px){#sbr{display:none}}
+@media(min-width:901px){#stage #ctrl label{display:block;margin:10px 0 0!important}}
 </style></head><body><img class="wm" src="/logo" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23123a7a%22 stroke=%22%23fff%22 stroke-width=%223%22/%3E%3Ctext x=%2250%22 y=%2262%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2234%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EUET%3C/text%3E%3C/svg%3E'"><div class="wrap">
 <div class="top"><img class="lg" src="/logo" alt="UET Lahore" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23123a7a%22 stroke=%22%23fff%22 stroke-width=%223%22/%3E%3Ctext x=%2250%22 y=%2262%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2234%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EUET%3C/text%3E%3C/svg%3E'"><div><div class="brand">UET Lahore</div><h1>Lucky Draw</h1></div><button class="p" id="bigBtn" style="margin-left:auto;font-size:1.05rem;padding:12px 20px">📺 Big screen</button></div>
 <div class="grid"><div>
@@ -53,7 +59,7 @@ body.big .win b{font-size:clamp(3rem,11vw,9rem);margin:.15em 0;line-height:1.05}
  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button id="add">Add names</button><button id="clr">Clear all</button><button id="rw">Reset winners</button></div></div>
  <div class="card" id="winCard"><h2>Winners</h2><ol id="wl" style="margin:0;padding-left:20px"></ol></div>
 </div></div></div>
-<div id="stage"><div class="sh"><img class="lg" src="/logo" alt="UET Lahore" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23123a7a%22 stroke=%22%23fff%22 stroke-width=%223%22/%3E%3Ctext x=%2250%22 y=%2262%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2234%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EUET%3C/text%3E%3C/svg%3E'"><div><div class="brand">UET Lahore</div><h1>Lucky Draw</h1></div><span class="mut" style="margin-left:auto">Space = spin · Esc = exit</span><button id="exitBig">✕ Exit big screen</button></div><div class="sm"><div id="sl"></div><div class="sr" id="sr"></div></div></div>
+<div id="stage"><div class="sh"><img class="lg" src="/logo" alt="UET Lahore" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23123a7a%22 stroke=%22%23fff%22 stroke-width=%223%22/%3E%3Ctext x=%2250%22 y=%2262%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2234%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EUET%3C/text%3E%3C/svg%3E'"><div><div class="brand">UET Lahore</div><h1>Lucky Draw</h1></div><span class="mut" style="margin-left:auto">Space = spin · P = players · Esc = exit</span><button id="plBtn">👥 Show players</button><button id="exitBig">✕ Exit</button></div><div id="sc"></div><div id="sbl"></div><div id="sbr"></div><aside id="pp"><h2>🏆 Winners</h2><ol id="pwl" style="margin-bottom:14px"></ol><h2>👥 Players: <span id="pcnt">0</span></h2><div class="chips" id="pchips"></div></aside></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const $=i=>document.getElementById(i),KEY=new URLSearchParams(location.search).get('key')||'';
@@ -71,6 +77,7 @@ function render(){
   const ch=$('chips');ch.textContent='';
   S.players.forEach(p=>{const c=mk('span');c.className='chip';c.appendChild(mk('span',p.name));const x=mk('i','×');x.onclick=()=>api('/api/remove',{id:p.id});c.appendChild(x);ch.appendChild(c)});
   const wl=$('wl');wl.textContent='';S.winners.forEach(id=>{const p=S.players.find(q=>q.id===id);wl.appendChild(mk('li',p?p.name:'(removed)'))});
+  if(isBig())syncPanel();
   if(!spinning){names=eligible();draw();$('spin').disabled=names.length<2;if($('win').style.display!=='block')$('tk').textContent=names.length<2?'Need at least 2 players':names.length+' on the wheel'}
 }
 function draw(){
@@ -98,23 +105,32 @@ function spin(){
     api('/api/winner',{id:win.id});
   })(t0);
 }
-const MV=['wbox','tk','ctrl','qrCard','winCard','win'],PH={};
+const MV=['wbox','tk','ctrl','qrCard','win'],DEST={wbox:'sc',tk:'sbl',ctrl:'sbl',qrCard:'sbr',win:'stage'},PH={};
+const isBig=()=>document.body.classList.contains('big');
+function syncPanel(){
+  const pc=$('pchips');pc.textContent='';S.players.forEach(p=>{const c=mk('span',p.name);c.className='chip';pc.appendChild(c)});
+  $('pcnt').textContent=S.players.length+' / '+S.max;
+  const pw=$('pwl');pw.textContent='';S.winners.forEach(id=>{const p=S.players.find(q=>q.id===id);pw.appendChild(mk('li',p?p.name:'(removed)'))});
+}
+function togglePl(force){const on=$('stage').classList.toggle('pl',force);$('plBtn').textContent=on?'🙈 Hide players':'👥 Show players';if(on)syncPanel()}
 function enterBig(){
-  if(document.body.classList.contains('big'))return;
-  MV.forEach(id=>{const e=$(id),ph=document.createComment(id);e.parentNode.insertBefore(ph,e);PH[id]=ph;$(id==='wbox'?'sl':id==='win'?'stage':'sr').appendChild(e)});
-  document.body.classList.add('big');if(!spinning)draw();
+  if(isBig())return;
+  MV.forEach(id=>{const e=$(id),ph=document.createComment(id);e.parentNode.insertBefore(ph,e);PH[id]=ph;$(DEST[id]).appendChild(e)});
+  document.body.classList.add('big');syncPanel();if(!spinning)draw();
   const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{});
 }
 function exitBig(){
-  if(!document.body.classList.contains('big'))return;
+  if(!isBig())return;
+  togglePl(false);
   MV.forEach(id=>{const ph=PH[id];ph.parentNode.insertBefore($(id),ph);ph.remove()});
   document.body.classList.remove('big');if(!spinning)draw();
   if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
 }
-$('bigBtn').onclick=enterBig;$('exitBig').onclick=exitBig;$('wclose').onclick=()=>{$('win').style.display='none'};
+$('bigBtn').onclick=enterBig;$('exitBig').onclick=exitBig;$('plBtn').onclick=()=>togglePl();$('wclose').onclick=()=>{$('win').style.display='none'};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)exitBig()});
-document.addEventListener('keydown',e=>{if(!document.body.classList.contains('big'))return;
+document.addEventListener('keydown',e=>{if(!isBig())return;
   if(e.code==='Space'||e.key==='Enter'){e.preventDefault();if($('win').style.display==='block')$('win').style.display='none';else spin()}
+  else if(e.key==='p'||e.key==='P')togglePl();
   else if(e.key==='Escape')exitBig()});
 $('spin').onclick=spin;$('nr').onchange=render;
 $('add').onclick=()=>{api('/api/add',{names:$('bulk').value.split('\n')});$('bulk').value=''};
