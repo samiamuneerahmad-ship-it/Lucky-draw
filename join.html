@@ -1,21 +1,25 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Join the Lucky Draw</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>UET Lucky Draw</title>
 <style>
-:root{--bg:#fff7ed;--card:#fff;--ink:#1f1a17;--mut:#6b625b;--acc:#e8590c;--onacc:#fff;--bd:#eadfd5}
-@media(prefers-color-scheme:dark){:root{--bg:#17120f;--card:#221b17;--ink:#f5ede6;--mut:#a89c92;--acc:#ff8a3d;--onacc:#1a0f08;--bd:#3a2f28;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
-.c{max-width:420px;margin:8vh auto 0;padding:24px;background:var(--card);border:1px solid var(--bd);border-radius:16px;text-align:center}
-.c{width:calc(100% - 32px)}
-input{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--ink)}
-button{font:inherit;width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:var(--acc);color:var(--onacc);font-weight:700;cursor:pointer}
-.m{color:var(--mut);min-height:1.4em}.w{display:none;margin-top:14px;padding:14px;border-radius:12px;background:var(--acc);color:var(--onacc)}
+:root{color-scheme:dark;--bg:#0b1020;--card:#151d32;--ink:#f7f8ff;--mut:#a9b5ce;--acc:#7c5cff;--onacc:#fff;--bd:#2b3652}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1a2550,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wm{position:fixed;inset:0;margin:auto;width:min(92vmin,640px);height:min(92vmin,640px);object-fit:contain;background:#fff;border-radius:50%;padding:3vmin;opacity:.11;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:6vh 16px 24px;text-align:center}
+.lg{display:block;width:min(46vw,170px);height:min(46vw,170px);object-fit:contain;border-radius:50%;background:#fff;padding:6px;margin:0 auto 14px;box-shadow:0 8px 30px #0006}
+.brand{color:#c4b8ff;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;font-weight:800;margin-bottom:16px}
+.c{padding:24px;background:rgba(21,29,50,.94);border:1px solid var(--bd);border-radius:20px;box-shadow:0 12px 40px #0003}
+h1{margin:0 0 8px}
+input{font:inherit;width:100%;padding:12px 16px;border-radius:12px;border:1px solid #35415c;background:#0d1426;color:var(--ink)}
+button{font:inherit;width:100%;margin-top:10px;padding:12px 16px;border:0;border-radius:12px;background:var(--acc);color:var(--onacc);font-weight:700;cursor:pointer;transition:transform .12s,filter .12s}
+button:hover:not(:disabled){filter:brightness(1.15);transform:translateY(-1px)}button:disabled{opacity:.42;cursor:not-allowed}
+.m{color:var(--mut);min-height:1.4em}.w{display:none;margin-top:14px;padding:14px;border-radius:16px;background:var(--acc);color:var(--onacc)}
 .w b{display:block;font-size:1.8rem;word-break:break-word}
-</style></head><body><div class="c">
-<div style="font-size:2.4rem">🎡</div><h1>Join the Lucky Draw</h1>
+</style></head><body><img class="wm" src="/logo" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23123a7a%22 stroke=%22%23fff%22 stroke-width=%223%22/%3E%3Ctext x=%2250%22 y=%2262%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2234%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EUET%3C/text%3E%3C/svg%3E'"><main><img class="lg" src="/logo" alt="UET Lahore" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23123a7a%22 stroke=%22%23fff%22 stroke-width=%223%22/%3E%3Ctext x=%2250%22 y=%2262%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2234%22 fill=%22%23fff%22 text-anchor=%22middle%22%3EUET%3C/text%3E%3C/svg%3E'"><div class="brand">UET Lucky Draw</div><div class="c">
+<h1>Join the Lucky Draw</h1>
 <p class="m">Enter your name to get on the wheel.</p>
 <input id="n" maxlength="40" placeholder="Your name" autocomplete="name">
 <button id="b">Join the draw</button><p class="m" id="m"></p>
-<div class="w" id="w"><span id="wt"></span><b id="wn"></b></div></div>
+<div class="w" id="w"><span id="wt"></span><b id="wn"></b></div></div></main>
 <script>
 const $=i=>document.getElementById(i);
 let token=localStorage.getItem('ld_t');if(!token){token=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ld_t',token)}
